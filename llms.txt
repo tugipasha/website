@@ -1,0 +1,35 @@
+# Sonic Sculpture
+
+> Interactive 3D porcelain sculpture that reacts to speech, finger snaps, claps and music. Three.js renders the glaze, Rapier simulates 156 fragments, and the Web Audio API processes sound locally in the browser. Gold repairs are inspired by kintsugi.
+
+Paths are relative to the repository root. The interface is Turkish. The main guide is in English. Use Node.js 22.21 or a compatible newer version. Run npm ci, then npm run dev. Build with npm run build. The output is a static site in dist/.
+
+## Guides
+
+- [README](README.md) — local setup, microphone privacy, demo keys, tests and hosting.
+- [Türkçe rehber](docs/guide-tr.md) — Turkish controls, calibration and a 30-second live check.
+- [Commands and dependencies](package.json)
+
+## Audio and interaction
+
+- [React application](src/main.tsx) — demo, microphone, file playback and diagnostics.
+- [Event types](src/events.ts) — shared events and sources.
+- [Audio engine](src/audio.ts) and [AudioWorklet](public/pcm.js) — local input and cleanup.
+- [Detector](src/detector.ts) — voice, impact and rhythm decisions.
+- [Speech response](src/voice.ts) and [impact calibration](src/impacts.ts)
+- [Transients](src/transient.ts), [rustling](src/rustle.ts) and [music](src/rhythm.ts)
+
+## Geometry, simulation and rendering
+
+- [Geometry bake](scripts/bake.mjs) — optional offline generation of the included meshes.
+- [Procedural head](src/head.ts), [hair](scripts/hair.mjs) and [fracture geometry](scripts/fracture.mjs)
+- [Motion](src/motion.ts) and [Rapier physics](src/physics.ts) — damage, rigid bodies, collisions and repair.
+- [Transforms](src/poses.ts), [Three.js studio and GLSL](src/studio.ts) and [render loop](src/playback.ts)
+- [Camera](src/framing.ts) and [pointer controls](src/view.ts)
+
+## Verification
+
+- [Mesh checks](tests/mesh.mjs), [physics tests](tests/motion.mjs) and [reset tests](tests/reset.mjs)
+- [Virtual microphone](tests/audio-browser.mjs), [rustle regression](tests/rustle.mjs) and [gesture tests](tests/first-clap.mjs)
+- [Desktop and mobile](tests/browser.mjs), [performance](tests/performance.mjs) and [repeat cycles](tests/cycles.mjs)
+- [Audio attribution](tests/fixtures/README.md), [additional clips](tests/fixtures/rev02/README.md) and [paper recordings](tests/fixtures/rustle/README.md)

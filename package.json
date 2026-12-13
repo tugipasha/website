@@ -1,0 +1,41 @@
+{
+  "name": "sonic-sculpture",
+  "private": true,
+  "description": "Interactive, voice-reactive 3D porcelain sculpture built with Three.js, Rapier and the Web Audio API.",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "bake": "node --experimental-strip-types scripts/bake.mjs",
+    "test:reset": "node --experimental-strip-types tests/reset.mjs",
+    "test:stage": "node --experimental-strip-types tests/mesh.mjs && node --experimental-strip-types tests/framing.mjs && node --experimental-strip-types tests/first-clap.mjs",
+    "test": "npm run test:reset && npm run test:stage && npm run test:rustle && node --experimental-strip-types tests/motion.mjs && node --experimental-strip-types tests/audio-test.mjs && node --experimental-strip-types tests/audio-phase.mjs && node --experimental-strip-types tests/audio-calibration.mjs && node tests/audio-browser.mjs && node --experimental-strip-types tests/voice-level.mjs && node --experimental-strip-types tests/hit-check.mjs && node --experimental-strip-types tests/first-controls.mjs && node --experimental-strip-types tests/rhythm.mjs",
+    "test:browser": "node tests/browser.mjs",
+    "test:recordings": "node --experimental-strip-types tests/rev-recordings.mjs",
+    "test:live": "node tests/hits-browser.mjs --default && node tests/hits-browser.mjs && node tests/voice-browser.mjs",
+    "test:perf": "node tests/performance.mjs && node tests/load.mjs",
+    "test:lite": "SOFTWARE=1 PROFILES=compact PERF_DIR=perf-results/lite node tests/performance.mjs",
+    "test:cycles": "node tests/cycles.mjs",
+    "test:rustle": "node --experimental-strip-types tests/rustle.mjs",
+    "test:rustle:browser": "node tests/rustle-browser.mjs"
+  },
+  "dependencies": {
+    "@dimforge/rapier3d-compat": "^0.12.0",
+    "@fontsource/cormorant-garamond": "^5.3.1",
+    "meshoptimizer": "^1.1.1",
+    "react": "19.2.7",
+    "react-dom": "19.2.7",
+    "three": "0.185.1"
+  },
+  "devDependencies": {
+    "@types/react": "19.2.17",
+    "@types/react-dom": "19.2.3",
+    "@types/three": "0.185.1",
+    "playwright": "1.65.1",
+    "prettier": "^3.10.2",
+    "typescript": "5.9.3",
+    "vite": "7.3.8"
+  }
+}

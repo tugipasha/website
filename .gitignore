@@ -1,0 +1,44 @@
+# Dependencies, builds and generated reports
+node_modules/
+dist/
+coverage/
+.vite/
+test-results/
+perf-results/
+playwright-report/
+*.log
+.DS_Store
+.idea/
+.vscode/
+*.tsbuildinfo
+
+# Local configuration and credentials
+.env
+.env.*
+*.local
+*.pem
+*.key
+*.p12
+.npmrc
+.netrc
+*.mobileprovision
+
+# Private captures and exports. Only reviewed test fixtures are tracked.
+*.wav
+*.mp3
+*.aac
+*.m4a
+*.aif
+*.aiff
+*.flac
+*.ogg
+*.mov
+*.mp4
+*.webm
+*.mkv
+*.zip
+*.tar
+*.gz
+/recordings/
+/captures/
+/screenshots/
